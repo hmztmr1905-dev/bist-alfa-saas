@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import yfinance as yf
 import pandas as pd
 import plotly.graph_objects as go
@@ -14,6 +15,19 @@ st.set_page_config(
 st.markdown(
     '<meta name="google-site-verification" content="_YtySBRjLmPQlCAYVhL-ZpH2qSg3sGa9W1IyEZlCDWE" />',
     unsafe_allow_html=True
+)
+
+components.html(
+    """
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8WTJYZ2TN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D8WTJYZ2TN');
+    </script>
+    """,
+    height=0,
 )
 
 st.markdown("""
