@@ -61,23 +61,18 @@ ALL_BIST = [
 
 PAYMENT_LINK = "https://www.shopier.com/BistAlfa/53585054"
 
-# Müşterilere dağıtılacak aktif 9 haneli rastgele sayısal Pro şifre havuzu
-VALID_NUMERIC_KEYS = {
-    "482910537", "739104825", "194827364", "850392716", "627481903",
-    "315904682", "946271830", "508362941", "271948506", "893410275",
-    "640285193", "175839420", "902647318", "368150942", "754923681"
-}
-
 
 def check_license_key(key: str) -> bool:
-    """Girilen 9 haneli sayısal lisans anahtarını doğrular."""
+    """Girilen 9 haneli sayısal lisans anahtarını gizli kasadan doğrular."""
     clean_key = key.strip()
+    if not clean_key:
+        return False
     try:
         if "PRO_KEYS" in st.secrets and clean_key in st.secrets["PRO_KEYS"]:
             return True
     except Exception:
         pass
-    return clean_key in VALID_NUMERIC_KEYS
+    return False
 
 
 @st.cache_data(ttl=300)
@@ -185,7 +180,7 @@ st.sidebar.title("⚡ BIST Alfa SaaS")
 if "is_pro" not in st.session_state:
     st.session_state.is_pro = False
 
-license_input = st.sidebar.text_input("🔑 9 Haneli Pro Lisans Kodu", type="password", placeholder="Örn: 482910537")
+license_input = st.sidebar.text_input("🔑 9 Haneli Pro Lisans Kodu", type="password", placeholder="Örn: 123456789")
 if license_input.strip():
     if check_license_key(license_input):
         st.session_state.is_pro = True
