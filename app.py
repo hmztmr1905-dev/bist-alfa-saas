@@ -11,6 +11,11 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+st.markdown(
+    '<meta name="google-site-verification" content="_YtySBRjLmPQlCAYVhL-ZpH2qSg3sGa9W1IyEZlCDWE" />',
+    unsafe_allow_html=True
+)
+
 st.markdown("""
 <style>
     .stApp { background-color: #0b0f19; color: #f1f5f9; }
